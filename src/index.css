@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-primary text-white font-body;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    @apply bg-accent/30 text-white;
+  }
+}
+
+@layer components {
+  .heading-xl {
+    @apply font-heading text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight;
+  }
+
+  .heading-lg {
+    @apply font-heading text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight;
+  }
+
+  .heading-md {
+    @apply font-heading text-2xl md:text-3xl lg:text-4xl font-semibold;
+  }
+
+  .heading-sm {
+    @apply font-heading text-xl md:text-2xl font-semibold;
+  }
+
+  .text-body {
+    @apply font-body text-base md:text-lg leading-relaxed;
+  }
+
+  .text-mono {
+    @apply font-mono text-sm;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 bg-accent text-primary font-heading font-semibold rounded
+           transition-all duration-300 hover:bg-accent/90 hover:shadow-[0_0_30px_rgba(0,229,255,0.5)]
+           active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 border-2 border-accent text-accent font-heading font-semibold rounded
+           transition-all duration-300 hover:bg-accent/10
+           active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply px-6 py-3 text-light-steel font-body transition-all duration-300
+           hover:text-white;
+  }
+
+  .card {
+    @apply bg-secondary/50 border border-steel/20 rounded-lg p-6
+           backdrop-blur-sm transition-all duration-300
+           hover:border-accent/40 hover:shadow-[0_0_40px_rgba(0,229,255,0.1)];
+  }
+
+  .blueprint-text {
+    @apply font-mono text-xs text-accent/60;
+  }
+
+  .section-padding {
+    @apply py-20 md:py-32 px-6 md:px-12 lg:px-24;
+  }
+
+  .container-width {
+    @apply max-w-7xl mx-auto;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-accent to-white;
+  }
+
+  .engineering-shadow {
+    box-shadow:
+      0 4px 6px -1px rgba(58, 69, 83, 0.1),
+      0 2px 4px -1px rgba(58, 69, 83, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+  }
+
+  .blueprint-grid {
+    background-image:
+      linear-gradient(to right, rgba(58, 69, 83, 0.3) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(58, 69, 83, 0.3) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .mechanical-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 10 L90 50 L50 90 L10 50 Z' fill='none' stroke='%233A4553' stroke-width='0.5' opacity='0.3'/%3E%3C/svg%3E");
+    background-size: 100px 100px;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
